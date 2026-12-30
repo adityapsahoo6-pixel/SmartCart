@@ -1,0 +1,47 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}Create Account | SmartCart{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="auth-card">
+        <a href="/" class="auth-logo">SmartCart<span>.</span></a>
+
+        <p class="section-tag">JOIN SMARTCART</p>
+        <h1>Create your account</h1>
+        <p class="auth-subtitle">
+            Discover your next favourite, all in one place.
+        </p>
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+
+            {% if form.errors %}
+            <div class="auth-error">
+                Please correct the errors below and try again.
+                {{ form.errors }}
+            </div>
+            {% endif %}
+
+            <label for="{{ form.username.id_for_label }}">Username</label>
+            {{ form.username }}
+
+            <label for="{{ form.password1.id_for_label }}">Password</label>
+            {{ form.password1 }}
+
+            <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+            {{ form.password2 }}
+
+            <button type="submit" class="auth-submit">
+                Create Account <span>↗</span>
+            </button>
+        </form>
+
+        <p class="auth-footer">
+            Already have an account?
+            <a href="{% url 'login' %}">Login here</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

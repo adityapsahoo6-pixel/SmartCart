@@ -14,9 +14,10 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.contrib import admin
-from django.urls import path
-from store.views import home, products, product_detail, add_to_cart, cart, remove_from_cart, update_cart
+from django.urls import path, include
+from store.views import home, products, product_detail, add_to_cart, cart, remove_from_cart, update_cart, register, checkout, my_orders, cancel_order
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -27,4 +28,9 @@ urlpatterns = [
     path('cart/', cart, name='cart'),
     path('cart/remove/<int:id>/', remove_from_cart, name='remove_from_cart'),
     path('cart/update/<int:id>/<str:action>/', update_cart, name='update_cart'),
+    path('accounts/', include('django.contrib.auth.urls')),
+    path('register/', register, name='register'),
+    path('checkout/', checkout, name='checkout'),
+    path('my-orders/', my_orders, name='my_orders'),
+    path('cancel-order/<int:id>/', cancel_order, name='cancel_order'),
 ]

@@ -1,34 +1,103 @@
-```html
+
 {% extends 'store/base.html' %}
 
-{% block title %}Home - SmartCart{% endblock %}
+{% block title %}SmartCart | Shop the Future{% endblock %}
 
 {% block content %}
 
 <section class="hero">
-    <h1>Welcome to SmartCart</h1>
-    <p>Shop smart. Shop easy.</p>
-    <button>Shop Now</button>
+    <p class="hero-tag">✦ THE SMARTER WAY TO SHOP</p>
+
+    <h1>
+        Upgrade Your<br>
+        Everyday.
+    </h1>
+
+    <p class="hero-description">
+        Discover exceptional tech, carefully selected
+        for the way you live, work and play.
+    </p>
+
+    <a href="{% url 'products' %}" class="hero-link">
+        <button type="button">Explore Collection ↗</button>
+    </a>
+
+    <div class="hero-stats">
+        <div>
+            <strong>Quality</strong>
+            <span>Products we love</span>
+        </div>
+        <div>
+            <strong>Smart</strong>
+            <span>Everyday shopping</span>
+        </div>
+        <div>
+            <strong>Simple</strong>
+            <span>Easy checkout journey</span>
+        </div>
+    </div>
 </section>
 
 <section class="products">
-    <h2>Featured Products</h2>
+    <div class="section-heading">
+        <div>
+            <p class="section-tag">YOUR NEXT FAVOURITE</p>
+            <h2>Featured collection<span>.</span></h2>
+        </div>
+
+        <a href="{% url 'products' %}" class="view-all">
+            View all products ↗
+        </a>
+    </div>
 
     <div class="product-container">
+
         {% for product in products %}
+
         <div class="product-card">
-            <h3>{{ product.name }}</h3>
-            <p>{{ product.description }}</p>
-            <h4>₹{{ product.price }}</h4>
-            <a href="{% url 'add_to_cart' product.id %}">
-    <button>Add to Cart</button>
-</a>
+
+            <div class="product-image">
+                {% if product.image %}
+                    <img src="{{ product.image }}"
+                         alt="{{ product.name }}">
+                {% else %}
+                    <div class="image-placeholder">
+                        <span>SC.</span>
+                        <small>SMARTCART ESSENTIALS</small>
+                    </div>
+                {% endif %}
+
+                {% if product.stock > 0 %}
+                    <span class="stock-badge">IN STOCK</span>
+                {% else %}
+                    <span class="stock-badge out-of-stock">
+                        SOLD OUT
+                    </span>
+                {% endif %}
+            </div>
+
+            <div class="product-info">
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description }}</p>
+
+                <div class="product-bottom">
+                    <h4>₹{{ product.price|floatformat:2 }}</h4>
+
+                    <a href="{% url 'product_detail' product.id %}"
+                       class="product-action"
+                       aria-label="View {{ product.name }}">
+                        ↗
+                    </a>
+                </div>
+            </div>
+
         </div>
+
         {% empty %}
-        <p>No products available.</p>
+            <p>No products available yet.</p>
         {% endfor %}
+
     </div>
 </section>
 
 {% endblock %}
-```

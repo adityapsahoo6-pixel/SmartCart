@@ -1,28 +1,43 @@
+
 {% extends 'store/base.html' %}
 
-{% block title %}
-{{ product.name }} - SmartCart
-{% endblock %}
+{% block title %}{{ product.name }} | SmartCart{% endblock %}
 
 {% block content %}
 
-<section class="products">
-
-    <div class="product-card">
-
-        <h2>{{ product.name }}</h2>
-
-        <p>{{ product.description }}</p>
-
-        <h3>₹{{ product.price }}</h3>
-
-        <p>Available Stock: {{ product.stock }}</p>
-
-       <a href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
-</a>
-
+<section class="product-detail">
+    <div class="detail-image">
+        {% if product.image %}
+            <img src="{{ product.image }}" alt="{{ product.name }}">
+        {% else %}
+            <div class="image-placeholder">
+                <span>SC.</span>
+                <small>SMARTCART ESSENTIALS</small>
+            </div>
+        {% endif %}
     </div>
 
+    <div class="detail-info">
+        <p class="section-tag">SMARTCART COLLECTION</p>
+
+        <h1>{{ product.name }}</h1>
+
+        <p class="detail-description">{{ product.description }}</p>
+
+        <h2 class="detail-price">₹{{ product.price|floatformat:2 }}</h2>
+
+        {% if product.stock > 0 %}
+            <p class="detail-stock">● In stock — {{ product.stock }} available</p>
+            <a class="detail-cart-button"
+               href="{% url 'add_to_cart' product.id %}">
+                Add to Cart <span>↗</span>
+            </a>
+        {% else %}
+            <p class="detail-out-stock">Currently out of stock</p>
+        {% endif %}
+
+        <p class="detail-note">A smarter choice for your everyday needs.</p>
+    </div>
 </section>
 
 {% endblock %}

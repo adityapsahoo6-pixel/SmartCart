@@ -1,34 +1,61 @@
+
 {% extends 'store/base.html' %}
 
-{% block title %}
-Products - SmartCart
-{% endblock %}
+{% block title %}All Products | SmartCart{% endblock %}
 
 {% block content %}
 
 <section class="products">
-    <h2>All Products</h2>
+    <div class="section-heading">
+        <div>
+            <p class="section-tag">FIND YOUR NEXT FAVOURITE</p>
+            <h2>All Products<span>.</span></h2>
+        </div>
+    </div>
 
     <div class="product-container">
-
         {% for product in products %}
-
         <div class="product-card">
-            <h3>{{ product.name }}</h3>
-            <p>{{ product.description }}</p>
-            <h4>₹{{ product.price }}</h4>
-            <p>Stock: {{ product.stock }}</p>
-            <a href="{% url 'product_detail' product.id %}">
-            <button>View Details</button>
-</a>
+
+            <div class="product-image">
+                {% if product.image %}
+                    <img src="{{ product.image }}" alt="{{ product.name }}">
+                {% else %}
+                    <div class="image-placeholder">
+                        <span>SC.</span>
+                        <small>SMARTCART ESSENTIALS</small>
+                    </div>
+                {% endif %}
+
+                {% if product.stock > 0 %}
+                    <span class="stock-badge">IN STOCK</span>
+                {% else %}
+                    <span class="stock-badge out-of-stock">SOLD OUT</span>
+                {% endif %}
+            </div>
+
+            <div class="product-info">
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description }}</p>
+
+                <div class="product-bottom">
+                    <div>
+                        <h4>₹{{ product.price|floatformat:2 }}</h4>
+                        <p>Stock: {{ product.stock }}</p>
+                    </div>
+
+                    <a href="{% url 'product_detail' product.id %}"
+                       class="product-action"
+                       aria-label="View {{ product.name }}">
+                        ↗
+                    </a>
+                </div>
+            </div>
+
         </div>
-
         {% empty %}
-
-        <p>No products available.</p>
-
+            <p>No products available yet.</p>
         {% endfor %}
-
     </div>
 </section>
 

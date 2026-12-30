@@ -4,7 +4,7 @@
 <html>
 <head>
     <title>{% block title %}SmartCart{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+    <link rel="stylesheet" href="{% static 'store/style.css' %}?v=4">
 </head>
 
 <body>
@@ -15,8 +15,24 @@
         <a href="/">Home</a>
         <a href="{% url 'products' %}">Products</a>
         <a href="#">Categories</a>
-        <a href="#">Cart</a>
-        <a href="#">Login</a>
+        {% if user.is_authenticated %}
+    <a href="{% url 'my_orders' %}">My Orders</a>
+{% endif %}
+        <a href="{% url 'cart' %}" class="nav-cart">
+            🛒 Cart <span class="cart-count">{{ cart_count }}</span>
+        </a>
+
+        {% if user.is_authenticated %}
+    <span class="nav-user">Hi, {{ user.username }}</span>
+
+    <form method="post" action="{% url 'logout' %}" class="nav-logout-form">
+        {% csrf_token %}
+        <button type="submit" class="nav-logout">Logout</button>
+    </form>
+{% else %}
+    <a href="{% url 'login' %}">Login</a>
+    <a href="{% url 'register' %}">Register</a>
+{% endif %}
     </nav>
 
     <main>

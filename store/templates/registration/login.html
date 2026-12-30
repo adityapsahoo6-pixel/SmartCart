@@ -1,0 +1,55 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}Login | SmartCart{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="auth-card">
+        <a href="/" class="auth-logo">SmartCart<span>.</span></a>
+
+        <p class="section-tag">WELCOME BACK</p>
+        <h1>Login to your account</h1>
+        <p class="auth-subtitle">
+            Your next favourite is waiting for you.
+        </p>
+
+        {% if form.errors %}
+        <div class="auth-error">
+            Your username or password is incorrect. Please try again.
+        </div>
+        {% endif %}
+
+        {% if next %}
+            {% if user.is_authenticated %}
+            <p class="auth-error">You don't have permission to access that page.</p>
+            {% else %}
+            <p class="auth-subtitle">Please log in to continue.</p>
+            {% endif %}
+        {% endif %}
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <label for="id_username">Username</label>
+            <input type="text" name="username" id="id_username"
+                   placeholder="Enter your username"
+                   autocomplete="username" required autofocus>
+
+            <label for="id_password">Password</label>
+            <input type="password" name="password" id="id_password"
+                   placeholder="Enter your password"
+                   autocomplete="current-password" required>
+
+            <button type="submit" class="auth-submit">
+                Login <span>↗</span>
+            </button>
+        </form>
+
+        <p class="auth-footer">
+            New to SmartCart? <a href="{% url 'register' %}">Create an account</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

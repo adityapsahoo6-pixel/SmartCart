@@ -1,0 +1,73 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}My Orders | SmartCart{% endblock %}
+
+{% block content %}
+<section class="cart-page">
+    <div class="cart-heading">
+        <p class="section-tag">YOUR PURCHASE HISTORY</p>
+        <h1>My Orders<span>.</span></h1>
+        <p class="cart-subtitle">Track your orders and revisit your purchases.</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="auth-success">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% if orders %}
+        <div class="my-orders-list">
+            {% for order in orders %}
+                <article class="my-order-card">
+                    <div class="my-order-header">
+                        <div>
+                            <p class="cart-item-label">ORDER #{{ order.id }}</p>
+                            <h2>Order #{{ order.id }}</h2>
+                            <p class="cart-unit-price">
+                                Placed on {{ order.created_at|date:"d M Y, h:i A" }}
+                            </p>
+                        </div>
+
+                        <span class="order-status">{{ order.status }}</span>
+                    </div>
+
+                    <div class="my-order-products">
+                        {% for item in order.items.all %}
+                            <div class="my-order-product">
+                                <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                                <strong>₹{{ item.subtotal|floatformat:2 }}</strong>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="my-order-total">
+                        <span>Order Total</span>
+                        <strong>₹{{ order.total_amount|floatformat:2 }}</strong>
+                    </div>
+
+                    {% if order.status == 'Placed' %}
+                        <form method="POST" action="{% url 'cancel_order' order.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="cancel-order-button">
+                                Cancel Order
+                            </button>
+                        </form>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </div>
+
+    {% else %}
+        <div class="empty-cart">
+            <div class="empty-cart-icon">📦</div>
+            <h2>No orders yet.</h2>
+            <p>Your purchases will appear here after you place your first order.</p>
+            <a href="{% url 'products' %}" class="checkout-button">
+                Explore Products <span>↗</span>
+            </a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
